@@ -49,8 +49,8 @@ peut pas joindre votre cluster kind, mais votre cluster peut lire GitHub.
 ![Trois chaînes, un seul point de rencontre : Git](img/01-trois-chaines.png)
 
 Le déploiement suit le principe **GitOps** : Git décrit l'état voulu (quel tag d'image, quelle
-part du canary), et **Argo CD**, installé dans le cluster, le compare à l'état réel toutes les
-60 secondes et corrige l'écart. Avec l'option **selfHeal**, une modification faite à la main
+part du canary), et **Argo CD**, installé dans le cluster, relit Git toutes les 1 à 2 minutes
+(réglage du lab, étape 3.1), le compare à l'état réel et corrige l'écart. Avec l'option **selfHeal**, une modification faite à la main
 (`kubectl patch`) est annulée : un changement de production devient un **commit**, que l'on
 peut relire et annuler. Les manifests sont organisés avec **Kustomize** : une base commune et
 un *overlay* par environnement (`staging`, `prod`) qui ne contient que les différences.

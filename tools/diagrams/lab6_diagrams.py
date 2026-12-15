@@ -91,7 +91,7 @@ def chaines():
     box(ax, 4, 34, 30, 12, "ghcr.io", "scoring-api:2.1.N", fill=LIGHT, edge=MUTED, tsize=11, ssize=9.5)
     arrow(ax, 20, 56, 20, 46, "publie", color=MUTED, lw=1.3, lsize=9, loff=(5, -1))
     # CD
-    box(ax, 112, 56, 44, 16, "CD : Argo CD (dans le cluster)", "lit Git toutes les 60 s\net applique les "
+    box(ax, 112, 56, 44, 16, "CD : Argo CD (dans le cluster)", "relit Git toutes les 1 à 2 min\net applique les "
         "différences", fill=PALE_NAVY, edge=NAVY, tsize=12, ssize=9.5)
     arrow(ax, 112, 62, 98, 50, "tire (pull)", color=NAVY, lw=1.8, lsize=9.5, loff=(6, 0))
     box(ax, 112, 28, 44, 20, "Cluster kind", "scoring-staging : staging\nscoring : prod (canary KServe)\n"
