@@ -2371,8 +2371,11 @@ versionnée (1,5) ; alerte déclenchée puis résolue (1) ; runbook clair (0,5).
 - **Drift des prédictions et performance** : surveiller la distribution des scores avec
   Evidently, puis joindre les labels réels quand ils arrivent (des mois plus tard) pour
   mesurer la performance (extension `drift-predictions` du projet).
-- **Histogrammes natifs** (Prometheus 3) : des quantiles précis sans choisir les bornes à
-  l'avance.
+- **Histogrammes natifs** : des quantiles précis sans choisir les bornes à l'avance. Stables
+  depuis Prometheus 3.8 (activation par `scrape_native_histograms: true` dans la configuration
+  de scrape) ; Kubernetes 1.37 les active par défaut pour les métriques de ses composants.
+  Références : [spécification Prometheus](https://prometheus.io/docs/specs/native_histograms/),
+  [blog Kubernetes, sept. 2026](https://kubernetes.io/blog/2026/09/11/kubernetes-v1-37-native-histograms-beta/).
 - **Grafana Alerting** : une alternative à Alertmanager, pratique pour alerter sur des requêtes
   Loki (taux d'erreurs dans les logs).
 
